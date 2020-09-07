@@ -1,1 +1,1 @@
-[English](https://github.com/bookong/zest/wiki/Home.md) | 中文
+[English](https://github.com/bookong/zest/wiki/Home) | 中文
