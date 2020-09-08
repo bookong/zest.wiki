@@ -140,7 +140,7 @@
 
 ### 属性
 
-![ParamField 元素](http://bookong.github.io/zest/images/xsd/parentField.png)
+![ParamField 元素](http://bookong.github.io/zest/images/xsd/paramField.png)
 
 #### Name
 
