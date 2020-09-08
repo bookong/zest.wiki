@@ -57,7 +57,7 @@
 
 ### 子元素
 
-![Zest 子元素](http://bookong.github.io/zest/images/xsd/zest_element.png)
+![Zest 子元素](http://bookong.github.io/zest/images/xsd/zset_element.png)
 
 #### Description
 
