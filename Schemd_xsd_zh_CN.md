@@ -403,11 +403,13 @@
 
 #### CurrentTime
 
+* 三选一的验证规则
 * 当前时间规则
 * 参考 <a href="#a_rule_current_time">CurrentTime 元素</a>
 
 #### FromCurrentTime
 
+* 三选一的验证规则
 * 距离当前一定时间规则
 * 参考 <a href="#a_rule_from_current_time">FromCurrentTime 元素</a>
 
