@@ -2,9 +2,9 @@
 
 * [XSD 文档](https://github.com/bookong/zest/blob/master/src/main/resources/com/github/bookong/zest/zest-data-1.0.xsd)
 
-## Zest 元素
+## Zest 元素以及 Sources 和 Param 元素
 
-* Zest 元素是根元素
+* Zest 元素是根元素。
 * 定义如下：
 
 ```xml
@@ -67,12 +67,14 @@
 #### Sources
 
 * 数据源列表
-* Sources 元素下面是一个 <a href="#a_source">Source 元素</a> 的列表，可以没有子元素。
+* Sources 元素下面是一个 <a href="#a_source">Source 元素</a> 的列表。
+* 子元素列表可以为空。
 
 #### Param
 
 * 测试参数
-* Param 元素下面是一个 <a href="#a_param_field">ParamField 元素</a> 的列表，可以没有子元素。
+* Param 元素下面是一个 <a href="#a_param_field">ParamField 元素</a> 的列表。
+* 子元素列表可以为空。
 
 ---
 
@@ -109,11 +111,13 @@
 
 #### Init
 
+* 初始化数据
 * 参考 <a href="#a_init">Init 元素</a>
 
 #### Verify
 
-* 参考 <a href="#a_erify">Verify 元素</a>
+* 验证数据
+* 参考 <a href="#a_verify">Verify 元素</a>
 
 ---
 
@@ -153,8 +157,337 @@
 
 ## <a id="a_init">Init 元素</a>
 
+* 初始化数据
+* 在测试代码演练阶段（exercise）之前使用这些数据对目标数据库初始化。
+* 定义如下：
+
+```xml
+<xsd:element name="Init">
+    <xsd:complexType>
+        <xsd:sequence>
+            <xsd:element ref="data:Table" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 子元素
+
+![Init 子元素](http://bookong.github.io/zest/images/xsd/init_element_2.png)
+
+#### Table
+
+* 数据表列表
+* 参考 <a href="#a_table">Table 元素</a>
+
 ---
 
-## <a id="a_erify">Verify 元素</a>
+## <a id="a_verify">Verify 元素</a>
+
+* 验证数据
+* 在测试代码验证阶段（verify）之后使用这些数据对目标数据库自动验证。
+* 定义如下：
+
+```xml
+<xsd:element name="Verify">
+    <xsd:complexType>
+        <xsd:sequence>
+            <xsd:element ref="data:Table" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+        <xsd:attribute name="Ignore" type="xsd:boolean" default="false" />
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![Verify 元素属性](http://bookong.github.io/zest/images/xsd/verify_attr.png)
+
+#### Ignore
+
+* 是否或略验证
+* 可选，默认值 false
+
+### 子元素
+
+![Verify 子元素](http://bookong.github.io/zest/images/xsd/verfiy_element.png)
+
+#### Table
+
+* 数据表列表
+* 参考 <a href="#a_table">Table 元素</a>
+
+---
+
+## <a id="a_table">Table 元素</a>
+
+* 抽象的数据表，可能对应的是关系型数据库里的表，也可能对应 MongoDB 的 Collection。
+* 定义如下：
+
+```xml
+<xsd:element name="Table">
+    <xsd:complexType>
+        <xsd:sequence>
+            <xsd:element ref="data:Sorts" minOccurs="0" />
+            <xsd:element ref="data:Rules" minOccurs="0" />
+            <xsd:element ref="data:Data" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:attribute name="Name" type="xsd:string" use="required"/>
+        <xsd:attribute name="EntityClass" type="xsd:string" />
+        <xsd:attribute name="Ignore" type="xsd:boolean" default="false" />
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![Table 元素属性](http://bookong.github.io/zest/images/xsd/table_attr.png)
+
+#### Name
+
+* 对应的表名
+* 必填。
+    * 对于关系型数据库是表名
+    * 对于 MongoDB 不对应 Collection 名称，因为 MongoDB 是靠 <a href="#a_entity_class">EntityClass 属性</a> 来关联 Collection。所以对于 MongoDB 来说，只用于关联初始化数据与验证数据使用。
+    
+#### <a id="a_verify">EntityClass</a>
+
+* 数据实体类名
+* 在 <a href="#a_init">Init 元素</a> 下的 <a href="#a_table">Table 元素</a> 中，如果对应 MongoDB 数据时必填。是 MongoDB 数据实体类名。
+
+#### Ignore
+
+* 是否忽略验证
+* 可选，默认 false。
+* 在 <a href="#a_verify">Verify 元素</a> 下的 <a href="#a_table">Table 元素</a> 中才有意义。
+
+### 子元素
+
+![Table 子元素](http://bookong.github.io/zest/images/xsd/table_element.png)
+
+#### Sorts
+
+* 可选的排序规则列表
+* 在 <a href="#a_verify">Verify 元素</a> 下的 <a href="#a_table">Table 元素</a> 中才有意义。
+* 子元素参考 <a href="#a_sort">Sort 元素</a>
+* 子元素至少有一个
+* 定义如下：
+
+```xml
+<xsd:element name="Sorts">
+    <xsd:complexType>
+        <xsd:sequence>
+            <xsd:element ref="data:Sort" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+</xsd:element>
+```
+
+#### Rules
+
+* 可选的验证规则列表
+* 在 <a href="#a_verify">Verify 元素</a> 下的 <a href="#a_table">Table 元素</a> 中才有意义。
+* 子元素参考 <a href="#a_rule">Rule 元素</a>
+* 子元素至少有一个
+* 定义如下：
+
+```xml
+<xsd:element name="Rules">
+    <xsd:complexType>
+        <xsd:sequence>
+            <xsd:element ref="data:Rule" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+</xsd:element>
+```
+
+#### Data
+
+* 具体数据列表
+* 数据是用 JSON 形式记录的内容，可以用来表示数据库记录或者 MongoDB 的 Collection 数据内容。
+* 定义如下：
+
+```xml
+<xsd:element name="Data" type="xsd:string" />
+```
+
+---
+
+## <a id="a_sort">Sort 元素</a>
+
+* 排序规则
+* 定义如下：
+
+```xml
+<xsd:element name="Sort">
+    <xsd:complexType>
+        <xsd:attribute name="Field" type="xsd:string" />
+        <xsd:attribute name="Direction" default="asc">
+            <xsd:simpleType>
+                <xsd:restriction base="xsd:NMTOKEN">
+                    <xsd:enumeration value="asc"/>
+                    <xsd:enumeration value="desc"/>
+                </xsd:restriction>
+            </xsd:simpleType>
+        </xsd:attribute>
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![Sort 元素属性](http://bookong.github.io/zest/images/xsd/sort_attr.png)
+
+#### Field
+
+* 排序的字段
+
+#### Direction
+
+* 排序的方向
+* 取值必须是 `asc` 或 `desc`
+
+---
+
+## <a id="a_rule">Rule 元素</a>
+
+* 自动验证规则
+* 当 <a href="#a_data">Data 元素</a> 中没有明确指定数据，且匹配上自动验证规则的时候，使用规则进行验证。
+* 定义如下：
+
+```xml
+<xsd:element name="Rule">
+    <xsd:complexType>
+        <xsd:sequence>
+            <xsd:choice>
+                <xsd:element ref="data:RegExp"/>
+                <xsd:element ref="data:CurrentTime"/>
+                <xsd:element ref="data:FromCurrentTime"/>
+            </xsd:choice>
+        </xsd:sequence>
+        <xsd:attribute name="Field" type="xsd:string" use="required" />
+        <xsd:attribute name="Nullable" type="xsd:boolean" default="false" />
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![Rule 元素属性](http://bookong.github.io/zest/images/xsd/rule_attr.png)
+
+#### Field
+
+* 字段名
+* 必填
+* 自动验证规则匹配的字段名。如果是 MongoDB 中带有复杂结构的对象，只能对第一层属性进行自动验证。需要自己扩展 `com.github.bookong.zest.executor.MongoExecutor` 来实现复杂多层级对象的验证。
+
+#### Nullable
+
+* 数据是否可以为空。
+* 可选，默认为 false
+* 如果 Nullable = "false" 且实际数据为 NULL，将导致断言失败。
+
+### 子元素
+
+![Rule 子元素](http://bookong.github.io/zest/images/xsd/rule_element.png)
+
+#### RegExp
+
+* 三选一的验证规则
+* 使用正则表达式验证，如果使用它，元素内容为使用的正则表达式。
+* 定义如下：
+
+```xml
+<xsd:element name="RegExp" type="xsd:string" />
+```
+
+#### CurrentTime
+
+* 当前时间规则
+* 参考 <a href="#a_rule_current_time">CurrentTime 元素</a>
+
+#### FromCurrentTime
+
+* 距离当前一定时间规则
+* 参考 <a href="#a_rule_from_current_time">FromCurrentTime 元素</a>
+
+---
+
+## <a id="a_rule_current_time">CurrentTime 元素</a>
+
+* 该规则断言这个字段是当前时间
+* 定义如下：
+
+```xml
+<xsd:element name="CurrentTime">
+    <xsd:complexType>
+        <xsd:attribute name="Offset" type="xsd:int" default="1000" />
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![CurrentTime 元素属性](http://bookong.github.io/zest/images/xsd/currentTime_attr.png)
+
+#### Offset
+
+* 精度误差，单位毫秒
+* 可选，默认 1000 毫秒
+
+---
+
+## <a id="a_rule_from_current_time">FromCurrentTime 元素</a>
+
+* 该规则断言这个字段是距离当前一定时间的值
+* 定义如下：
+
+```xml
+<xsd:element name="FromCurrentTime">
+    <xsd:complexType>
+        <xsd:attribute name="Min" type="xsd:int" use="required" />
+        <xsd:attribute name="Max" type="xsd:int" use="required" />
+        <xsd:attribute name="Unit" use="required">
+            <xsd:simpleType>
+                <xsd:restriction base="xsd:NMTOKEN">
+                    <xsd:enumeration value="day"/>
+                    <xsd:enumeration value="hour"/>
+                    <xsd:enumeration value="minute"/>
+                    <xsd:enumeration value="second"/>
+                </xsd:restriction>
+            </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="Offset" type="xsd:int" default="1000" />
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![FromCurrentTime 元素属性](http://bookong.github.io/zest/images/xsd/fromCurrentTime_attr.png)
+
+#### Min
+
+* 距离当前时间的最小值，可以为负数
+* 必选
+
+#### Max
+
+* 距离当前时间的最大值，可以为负数
+* 必选
+
+#### Unit
+
+* 上面 `Min` 与 `Unit` 两个属性的时间单位
+* 必须是下列值之一
+    * `day` 天
+    * `hour` 小时
+    * `minute` 分钟
+    * `second` 秒
+
+#### Offset
+
+* 精度误差，单位毫秒
+* 可选，默认 1000 毫秒
 
 ---
