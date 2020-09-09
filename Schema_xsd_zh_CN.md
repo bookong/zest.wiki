@@ -250,7 +250,7 @@
     * 对于关系型数据库是表名
     * 对于 MongoDB 不对应 Collection 名称，因为 MongoDB 是靠 <a href="#a_entity_class">EntityClass 属性</a> 来关联 Collection。所以对于 MongoDB 来说，只用于关联初始化数据与验证数据使用。
     
-#### <a id="a_verify">EntityClass</a>
+#### <a id="a_entity_class">EntityClass</a>
 
 * 数据实体类名
 * 在 <a href="#a_init">Init 元素</a> 下的 <a href="#a_table">Table 元素</a> 中，如果对应 MongoDB 数据时必填。是 MongoDB 数据实体类名。
