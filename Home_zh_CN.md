@@ -1,4 +1,4 @@
-![English](http://bookong.github.io/zest/images/i18n/en.png)[English](Home) | ![中文](http://bookong.github.io/zest/images/i18n/zh.png)中文
+![English](http://bookong.github.io/zest/images/i18n/en.png)(Home) | ![中文](http://bookong.github.io/zest/images/i18n/zh.png)
 
 
 
