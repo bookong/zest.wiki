@@ -37,7 +37,7 @@
 </xsd:element>
 ```
 
-### 属性
+### Zest 元素属性
 
 ![Zest 元素属性](http://bookong.github.io/zest/images/xsd/zest_attr.png)
 
@@ -55,7 +55,7 @@
 * 这个属性的目的是为了测试与当前时间有关的查询情况，这个时间会被当成你当前的时间。
 * 当设定了这个值后，用来初始化数据库的数据如果是日期类型，自动进行偏移运算再写入。进行验证时也会自动计算偏移值再验证。
 
-### 子元素
+### Zest 元素子元素
 
 ![Zest 子元素](http://bookong.github.io/zest/images/xsd/zset_element.png)
 
