@@ -2,7 +2,7 @@
 
 * [XSD 文档](https://github.com/bookong/zest/blob/master/src/main/resources/com/github/bookong/zest/zest-data-1.0.xsd)
 
-## Zest 元素以及 Sources 和 Param 元素
+## Zest 、Sources 和 Param 元素
 
 * Zest 元素是根元素。
 * 定义如下：
