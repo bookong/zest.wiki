@@ -321,7 +321,7 @@
 ```xml
 <xsd:element name="Sort">
     <xsd:complexType>
-        <xsd:attribute name="Field" type="xsd:string" />
+        <xsd:attribute name="Field" type="xsd:string" use="required"/>
         <xsd:attribute name="Direction" default="asc">
             <xsd:simpleType>
                 <xsd:restriction base="xsd:NMTOKEN">
@@ -363,6 +363,7 @@
                 <xsd:element ref="data:RegExp"/>
                 <xsd:element ref="data:CurrentTime"/>
                 <xsd:element ref="data:FromCurrentTime"/>
+                <xsd:element ref="data:Range"/>
             </xsd:choice>
         </xsd:sequence>
         <xsd:attribute name="Field" type="xsd:string" use="required" />
@@ -393,7 +394,7 @@
 
 #### RegExp
 
-* 三选一的验证规则
+* 四选一的验证规则
 * 使用正则表达式验证，如果使用它，元素内容为使用的正则表达式。
 * 定义如下：
 
@@ -403,15 +404,21 @@
 
 #### CurrentTime
 
-* 三选一的验证规则
+* 四选一的验证规则
 * 当前时间规则
 * 参考 <a href="#a_rule_current_time">CurrentTime 元素</a>
 
 #### FromCurrentTime
 
-* 三选一的验证规则
+* 四选一的验证规则
 * 距离当前一定时间规则
 * 参考 <a href="#a_rule_from_current_time">FromCurrentTime 元素</a>
+
+#### Range
+
+* 四选一的验证规则
+* 数字在一个指定范围内
+* 参考 <a href="#a_rule_range">Range 元素</a>
 
 ---
 
@@ -491,5 +498,43 @@
 
 * 精度误差，单位毫秒
 * 可选，默认 1000 毫秒
+
+---
+
+## <a id="a_rule_range">Range 元素</a>
+
+* 该规则断言这个字段是一个数字，且在指定范围内
+* 定义如下：
+
+```xml
+<xsd:element name="Range">
+    <xsd:complexType>
+        <xsd:attribute name="From" type="xsd:double"/>
+        <xsd:attribute name="IncludeFrom" type="xsd:boolean" default="true"/>
+        <xsd:attribute name="To" type="xsd:double"/>
+        <xsd:attribute name="IncludeTo" type="xsd:boolean" default="true"/>
+    </xsd:complexType>
+</xsd:element>
+```
+
+### 属性
+
+![FromCurrentTime 元素属性](http://bookong.github.io/zest/images/xsd/range_attr.png)
+
+#### From
+
+* 从这个值开始，与 To 属性至少有一个
+
+#### IncludeFrom
+
+* 判断时是否包含 From 属性值
+
+#### To
+
+* 到这个值结束，与 From 属性至少有一个
+
+#### IncludeTo
+
+* 判断时是否包含 To 属性值
 
 ---
